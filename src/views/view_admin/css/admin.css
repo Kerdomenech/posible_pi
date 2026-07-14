@@ -1,0 +1,399 @@
+:root {
+    --primary-color: #f79c1d;
+    --secondary-color: #5c626e;
+    --background-color: #fcfcfc;
+    --card-background-color: #ffffff;
+    --text-color: #333;
+    --green-color: #2ecc71;
+    --red-color: #e74c3c;
+    --light-grey: #ecf0f1;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+.main-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que el footer se ajuste */
+}
+
+/* ===================================================
+   SIDEBAR ESTANDARIZADA (USAR EN TODAS LAS VISTAS)
+   =================================================== */
+.sidebar {
+    width: 260px; /* Ancho fijo estricto para que nunca varíe el espacio */
+    min-width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 24px 16px; /* Espaciado interno unificado */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-space {
+    height: 60px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #999;
+    font-size: 11px;
+    border: 1px dashed #ccc; /* Espacio para el logo institucional */
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 8px; /* Separación vertical uniforme entre botones */
+}
+
+.sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px; /* Padding exacto para la forma de cápsula redondeada */
+    text-decoration: none;
+    color: #5c626e; /* Color gris de los textos inactivos */
+    font-size: 15px;
+    font-weight: normal; /* Letra normal en todos los botones por igual */
+    border-radius: 10px; /* Bordes perfectamente redondeados como el de Inicio */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Alineación milimétrica de íconos */
+.sidebar nav ul li a i {
+    font-size: 16px;
+    margin-right: 14px; /* Distancia fija para que ningún texto se ruede */
+    width: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estado hover (pasar el mouse por encima) */
+.sidebar nav ul li a:hover {
+    background-color: #f8fafc;
+    color: #333;
+}
+
+/* Estado activo unificado (El botón naranja de la vista actual) */
+.sidebar nav ul li a.active {
+    background-color: #f79c1d; /* El naranja exacto de Barranquilla Convive */
+    color: #ffffff !important; /* Texto totalmente blanco */
+    font-weight: normal; /* Se mantiene normal para evitar que se ruede o ensanche */
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    padding: 20px 40px;
+}
+
+/* Top Header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-welcome h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.header-welcome p {
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.profile-info i {
+    color: var(--secondary-color);
+}
+
+/* Dashboard Sections */
+.dashboard-grid {
+    display: grid;
+    gap: 30px;
+}
+
+/* Stats Cards */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--card-background-color);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat-card h2 {
+    font-size: 14px;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.stat-change {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--secondary-color);
+}
+
+.stat-change i {
+    margin-right: 5px;
+}
+
+.fa-arrow-up {
+    color: var(--green-color);
+}
+
+.fa-arrow-down {
+    color: var(--red-color);
+}
+
+/* Charts Section */
+.charts-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.chart-card {
+    background-color: var(--card-background-color);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.chart-card h2 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+canvas {
+    width: 100%;
+    height: 200px;
+}
+
+/* Alerts Section */
+.alerts-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.alert-card {
+    background-color: var(--card-background-color);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.alert-card h2 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.alert-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.alert-card ul li {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Alerts by Location */
+.alert-card .location {
+    font-weight: bold;
+}
+
+.progress-bar-container {
+    width: 150px;
+    height: 8px;
+    background-color: var(--light-grey);
+    border-radius: 4px;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    position: absolute;
+    left: 0;
+}
+
+/* Recent Alerts */
+.recent-alerts ul li {
+    background-color: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.case-id {
+    font-weight: bold;
+}
+
+.priority {
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.priority.high {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--red-color);
+}
+
+.priority.medium {
+    background-color: rgba(243, 156, 18, 0.1);
+    color: var(--primary-color);
+}
+
+.time {
+    color: var(--secondary-color);
+    font-size: 12px;
+}
+
+.recent-alerts a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    margin-top: 15px;
+    text-align: right;
+}
+
+/* Footer */
+.footer {
+    width: 100%;
+    background-color: var(--card-background-color);
+    border-top: 1px solid var(--border-color);
+    padding: 20px;
+    text-align: center;
+    color: var(--secondary-color);
+    position: relative; /* Asegura que el footer se mantenga al final */
+    bottom: 0;
+}
+/* ==========================================
+   ESTILOS RESPONSIVOS (MEDIA QUERIES)
+   ========================================== */
+
+/* Para Tablets (Pantallas menores a 992px) */
+@media (max-width: 992px) {
+    .charts-section, 
+    .alerts-section {
+        grid-template-columns: 1fr; /* Los gráficos y alertas se apilan uno abajo del otro */
+    }
+}
+
+/* Para Celulares (Pantallas menores a 768px) */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column; /* El contenido principal se va abajo del menú */
+    }
+
+    .sidebar {
+        width: 100%; /* El menú ocupa todo el ancho de la pantalla */
+        box-sizing: border-box;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 15px;
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        flex-wrap: wrap; /* Los botones del menú se acomodan en fila */
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .sidebar nav ul li a {
+        margin-bottom: 0;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .logo-space {
+        margin-bottom: 15px;
+        height: 50px; /* Reducimos un poco el espacio del logo en móvil */
+    }
+
+    .main-content {
+        padding: 20px; /* Menos espacio en los bordes para aprovechar la pantalla */
+    }
+
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header-profile {
+        width: 100%;
+        justify-content: space-between; /* Alinea la campana y el perfil en los extremos */
+    }
+
+    .stats-cards {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Tarjetas más pequeñas */
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 22px; /* Texto un poco más pequeño para que no se desborde */
+    }
+
+    .progress-bar-container {
+        width: 80px; /* Barra de progreso más corta para que quepa el texto de la localidad */
+    }
+}
